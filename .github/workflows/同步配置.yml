@@ -1,13 +1,18 @@
 name: Sync qist/tvbox（跑完自删）
 
+
 on:
-  workflow_dispatch: {}   # 只手动跑一次，别再挂 schedule
+  schedule:
+    # 每日北京时间 20:00（GitHub 2026-03 起支持 IANA 时区）
+    - cron: "0 20 * * *"
+      timezone: "Asia/Shanghai"
+  workflow_dispatch:
 
 permissions:
   contents: write
 
 concurrency:
-  group: write-master
+  group: sync-aowu-png
   cancel-in-progress: false
 
 jobs:
